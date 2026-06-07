@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PickFlix - Smart Recommendations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <span class="logo-icon">▶</span>
+                <span class="logo-text">Pick<span class="logo-accent">Flix</span></span>
+            </a>
+            <div class="nav-links">
+                <a href="#" class="nav-link active">Home</a>
+                <a href="#" class="nav-link">Movies</a>
+                <a href="#" class="nav-link">Music</a>
+                <a href="#" class="nav-link">My List</a>
+                <a href="#" class="nav-link">Profile</a>
+            </div>
+            <div class="nav-search">
+                <input type="text" placeholder="Search movies, music, artists..." class="nav-search-input" id="navSearchInput">
+                <button class="nav-search-btn" onclick="quickSearch()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Smart picks.<br><span class="hero-accent">Endless entertainment.</span></h1>
+            <p class="hero-subtitle">PickFlix uses AI to understand your taste and recommend the perfect movies and music, just for you.</p>
+            <div class="hero-actions">
+                <button class="btn btn-primary" onclick="scrollToSearch()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+                    Get Recommendations
+                </button>
+                <button class="btn btn-secondary" onclick="showHowItWorks()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16"/></svg>
+                    How It Works
+                </button>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-cards">
+                <div class="hero-card hero-card-1">
+                    <div class="hero-card-img" style="background: linear-gradient(135deg, #1a1a2e, #16213e);">
+                        <span class="hero-card-label">Movie Pick for You</span>
+                    </div>
+                </div>
+                <div class="hero-card hero-card-2">
+                    <div class="hero-card-img" style="background: linear-gradient(135deg, #D4553A, #2D1B0E);">
+                        <span class="hero-card-label">Music Pick</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section" id="searchSection">
+        <div class="container">
+            <h2 class="section-title">What are you in the mood for?</h2>
+            <div class="search-tabs">
+                <button class="tab active" data-category="movie" onclick="switchTab('movie')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></svg>
+                    Movies
+                </button>
+                <button class="tab" data-category="music" onclick="switchTab('music')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+                    Music
+                </button>
+            </div>
+            <div class="search-box">
+                <input type="text" id="searchInput" class="search-input" placeholder="Enter a genre, director, or artist...">
+                <button class="search-btn" id="searchBtn" onclick="performSearch()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    Search
+                </button>
+            </div>
+            <div class="search-hints" id="searchHints">
+                <span class="hint-label">Try:</span>
+                <div class="hint-tags" id="hintTags">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results-section" id="resultsSection" style="display:none;">
+        <div class="container">
+            <h2 class="section-title" id="resultsTitle">Top 5 Picks for You</h2>
+            <div class="results-grid" id="resultsGrid">
+                <!-- Filled by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Genre Quick-Pick Section -->
+    <section class="genres-section">
+        <div class="container">
+            <h2 class="section-title">Popular Genres</h2>
+            <div class="genre-tabs">
+                <button class="genre-tab active" onclick="showGenreCategory('movie')">Movie Genres</button>
+                <button class="genre-tab" onclick="showGenreCategory('music')">Music Genres</button>
+            </div>
+            <div class="genre-grid" id="movieGenres">
+                <!-- Filled by JS -->
+            </div>
+            <div class="genre-grid" id="musicGenres" style="display:none;">
+                <!-- Filled by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Why PickFlix Section -->
+    <section class="features-section">
+        <div class="container">
+            <h2 class="section-title">Why PickFlix?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon feature-icon-1">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    </div>
+                    <h3>AI-Powered Recommendations</h3>
+                    <p>Our AI learns your preferences and suggests what you'll love.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon feature-icon-2">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </div>
+                    <h3>Movies & Music, Together</h3>
+                    <p>One place for all your entertainment needs.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon feature-icon-3">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg>
+                    </div>
+                    <h3>Save Time</h3>
+                    <p>Skip the scroll. Get straight to the good stuff.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon feature-icon-4">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    </div>
+                    <h3>Made Just for You</h3>
+                    <p>Personalized picks that match your unique taste.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">▶</span>
+                    <span class="logo-text">Pick<span class="logo-accent">Flix</span></span>
+                    <p class="footer-desc">Smart entertainment recommendations powered by TMDB and Spotify.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#">About</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 PickFlix. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display:none;">
+        <div class="loading-spinner"></div>
+        <p>Finding the best picks for you...</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

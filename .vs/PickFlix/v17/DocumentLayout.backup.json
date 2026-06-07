@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\sh1gm\\source\\repos\\PickFlix\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1D655520-6322-4C51-B402-C6785E76D441}|PickFlix\\PickFlix.pyproj|C:\\Users\\sh1gm\\source\\repos\\PickFlix\\PickFlix\\PickFlix.py||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{1D655520-6322-4C51-B402-C6785E76D441}|PickFlix\\PickFlix.pyproj|solutionrelative:PickFlix\\PickFlix.py||{8B382828-6202-11D1-8870-0000F87579D2}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "PickFlix.py",
+              "DocumentMoniker": "C:\\Users\\sh1gm\\source\\repos\\PickFlix\\PickFlix\\PickFlix.py",
+              "RelativeDocumentMoniker": "PickFlix\\PickFlix.py",
+              "ToolTip": "C:\\Users\\sh1gm\\source\\repos\\PickFlix\\PickFlix\\PickFlix.py",
+              "RelativeToolTip": "PickFlix\\PickFlix.py",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002457|",
+              "WhenOpened": "2026-06-06T05:01:59.958Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
